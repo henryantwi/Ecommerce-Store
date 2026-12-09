@@ -167,6 +167,7 @@ def initiate_payment(request):
             'amount': basket.get_total_price(),
             'payment': payment,
             'paystack_public_key': settings.PAYSTACK_PUBLIC_KEY,
+            'paystack_simulate': settings.PAYSTACK_SIMULATE,
         }
         return render(request, 'orders/make_payment.html', context)
 

@@ -71,10 +71,13 @@
       
       <div class="d-inline-flex gap-2 mb-5">
        
-        <script src="https://js.paystack.co/v1/inline.js"></script>
-
         <a href="./" class="btn btn-large btn-danger">Go back</a>
+        {% if paystack_simulate %}
+        <a href="{% url 'payment:verify-payment' payment.ref %}" class="btn btn-large btn-success" id="django-paystack-button">Pay (simulated)</a>
+        {% else %}
+        <script src="https://js.paystack.co/v1/inline.js"></script>
         <button class="btn btn-large btn-success" onclick="payWithPayStack()" id="django-paystack-button">Initiate Payment</button>
+        {% endif %}
 
       </div>
     </div>

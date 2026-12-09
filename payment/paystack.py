@@ -8,7 +8,10 @@ class Paystack:
     PAYSTACK_SECRET_KEY = settings.PAYSTACK_SECRET_KEY
     base_url = 'https://api.paystack.co'
 
-    def verify_payment(self, ref, *args, **kwargs):
+    def verify_payment(self, ref, amount=None, *args, **kwargs):
+        if settings.PAYSTACK_SIMULATE:
+            return self._simulate_verify(ref, amount)
+
         path = f'/transaction/verify/{ref}'
 
         headers = {
@@ -38,3 +41,14 @@ class Paystack:
             # Handle any other unexpected exceptions
             print(f"Error verifying payment: {e}")
             return False, "Error verifying payment"
+
+    @staticmethod
+    def _simulate_verify(ref, amount):
+        """Mimic a successful Paystack /transaction/verify response, offline."""
+        return True, {
+            'reference': ref,
+            'amount': amount,
+            'currency': 'GHS',
+            'status': 'success',
+            'gateway_response': 'Simulated payment',
+        }
